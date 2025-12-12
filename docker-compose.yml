@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: face-attendance-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - DATABASE_URL=sqlite:///app.db
+    volumes:
+      - ./backend/instance:/app/instance
+      - ./backend/ml_models:/app/ml_models
+      - ./backend/app/static/uploads:/app/app/static/uploads
+
+  frontend:
+    build: ./frontend
+    container_name: face-attendance-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend

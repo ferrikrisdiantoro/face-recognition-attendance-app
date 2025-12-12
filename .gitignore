@@ -1,0 +1,37 @@
+# General
+.DS_Store
+*.log
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+*.swp
+
+# Environment
+.env
+.venv/
+.venv-windows/
+env/
+venv/
+ENV/
+
+# Backend (Python/Flask)
+backend/instance/
+backend/.pytest_cache/
+backend/ml_models/*.pt
+backend/ml_models/*.onnx
+!backend/ml_models/.gitkeep
+backend/app/static/uploads/*
+!backend/app/static/uploads/.gitkeep
+
+# Frontend (Node/React)
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.eslintcache
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# Docker
+.docker_data/
