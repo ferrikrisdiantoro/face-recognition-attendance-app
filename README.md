@@ -31,15 +31,17 @@ Designed for **Universities** and **Corporates**, it transforms manual roll call
 ## 📸 Screenshots
 
 <div align="center">
-  <!-- Replace these paths with your actual screenshot files -->
-  <img src="./docs/screenshots/dashboard.png" width="800" alt="Dashboard Overview" />
-  <br/><br/>
-  
-  <p float="left">
-    <img src="./docs/screenshots/login.png" width="30%" alt="Login Screen" />
-    <img src="./docs/screenshots/attendance.png" width="30%" alt="Live Attendance" />
-    <img src="./docs/screenshots/classes.png" width="30%" alt="Class Management" /> 
-  </p>
+  <img src="./screenshoots/1.png" width="30%" alt="Screenshot 1" />
+  <img src="./screenshoots/2.png" width="30%" alt="Screenshot 2" />
+  <img src="./screenshoots/3.png" width="30%" alt="Screenshot 3" />
+  <br/>
+  <img src="./screenshoots/4.png" width="30%" alt="Screenshot 4" />
+  <img src="./screenshoots/5.png" width="30%" alt="Screenshot 5" />
+  <img src="./screenshoots/6.png" width="30%" alt="Screenshot 6" />
+  <br/>
+  <img src="./screenshoots/7.png" width="30%" alt="Screenshot 7" />
+  <img src="./screenshoots/8.png" width="30%" alt="Screenshot 8" />
+  <img src="./screenshoots/9.png" width="30%" alt="Screenshot 9" />
 </div>
 
 ---

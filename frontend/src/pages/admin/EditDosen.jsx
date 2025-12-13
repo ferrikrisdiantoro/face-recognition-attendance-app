@@ -29,13 +29,13 @@ const EditDosen = () => {
     try {
       setFetchLoading(true);
       setError('');
-      
+
       console.log('Fetching dosen data for ID:', id);
-      
+
       const response = await api.get(`/dosen/${id}`);
-      
+
       console.log('Dosen data response:', response.data);
-      
+
       if (response.data && response.data.data) {
         const dosenData = response.data.data;
         setForm({
@@ -47,12 +47,12 @@ const EditDosen = () => {
           confirmPassword: ''
         });
       }
-      
+
       setFetchLoading(false);
-      
+
     } catch (err) {
       console.error('Error fetching dosen data:', err);
-      
+
       if (err.response?.status === 401) {
         setError('Session expired. Please login again.');
         logout();
@@ -64,7 +64,7 @@ const EditDosen = () => {
       } else {
         setError('Failed to fetch dosen data. Please try again.');
       }
-      
+
       setFetchLoading(false);
     }
   };
@@ -75,7 +75,7 @@ const EditDosen = () => {
       ...prev,
       [name]: value
     }));
-    
+
     // Clear error when user starts typing
     if (error) setError('');
   };
@@ -97,7 +97,7 @@ const EditDosen = () => {
       setError('NIDN tidak boleh kosong');
       return false;
     }
-    
+
     // Only validate password if user wants to change it
     if (changePassword) {
       if (!form.password) {
@@ -113,13 +113,13 @@ const EditDosen = () => {
         return false;
       }
     }
-    
+
     return true;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!validateForm()) return;
 
     try {
@@ -148,7 +148,7 @@ const EditDosen = () => {
       console.log('Update response:', response.data);
 
       setSuccess('Data dosen berhasil diperbarui!');
-      
+
       // Redirect to all dosen page after 2 seconds
       setTimeout(() => {
         navigate('/admin/semua-dosen');
@@ -156,7 +156,7 @@ const EditDosen = () => {
 
     } catch (err) {
       console.error('Error updating dosen:', err);
-      
+
       // Handle different error types
       if (err.response?.status === 401) {
         setError('Session expired. Please login again.');
@@ -181,18 +181,18 @@ const EditDosen = () => {
   useEffect(() => {
     // Check authentication and admin role
     console.log('Checking auth...', { isAuthenticated: isAuthenticated, isAdmin: isAdmin() });
-    
+
     if (!isAuthenticated) {
       navigate('/login');
       return;
     }
-    
+
     if (!isAdmin()) {
       setError('Access denied. Admin privileges required.');
       setFetchLoading(false);
       return;
     }
-    
+
     // Fetch dosen data
     fetchDosenData();
   }, [isAuthenticated, navigate, id]);
@@ -210,10 +210,10 @@ const EditDosen = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
+    <div className="space-y-6">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">Edit Dosen</h1>
             <p className="text-gray-600 mt-1">Perbarui data dosen yang sudah ada</p>
@@ -272,7 +272,7 @@ const EditDosen = () => {
             <h2 className="text-lg font-semibold text-gray-900">Edit Data Dosen</h2>
             <p className="text-sm text-gray-600 mt-1">Perbarui informasi dosen yang diperlukan</p>
           </div>
-          
+
           <div className="p-6">
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Nama */}

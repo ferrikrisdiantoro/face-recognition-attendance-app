@@ -52,7 +52,7 @@ const FotoScan = () => {
         fetchData();
     }, [mahasiswaId]);
 
-        const handleDeleteData = async () => {
+    const handleDeleteData = async () => {
         const confirmation = window.confirm(
             `Apakah Anda yakin ingin menghapus semua data wajah untuk ${mahasiswa?.nama}? Tindakan ini akan menghapus foto dan data embedding secara permanen.`
         );
@@ -62,7 +62,7 @@ const FotoScan = () => {
             setError('');
             try {
                 const response = await api.delete(`/face-scan/delete-face-data/${mahasiswaId}`);
-                
+
                 alert(response.data.message); // Tampilkan pesan sukses
                 navigate('/admin/semua-mahasiswa'); // Arahkan kembali ke daftar mahasiswa
 
@@ -125,7 +125,7 @@ const FotoScan = () => {
     }
 
     return (
-        <div className="min-h-screen bg-gray-100 p-4">
+        <div className="space-y-6">
             <div className="max-w-6xl mx-auto">
                 {/* Header */}
                 <div className="bg-white rounded-lg shadow-md p-6 mb-6">

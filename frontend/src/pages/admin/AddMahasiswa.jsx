@@ -23,35 +23,35 @@ const AddMahasiswa = () => {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm(prev => ({ ...prev, [name]: value }));
-    
+
     // Clear error when user starts typing
     if (error) setError('');
     if (success) setSuccess('');
   };
 
   const validateForm = () => {
-    if (!form.nama.trim()) { 
-      setError('Nama tidak boleh kosong'); 
-      return false; 
+    if (!form.nama.trim()) {
+      setError('Nama tidak boleh kosong');
+      return false;
     }
-    if (!form.npm.trim()) { 
-      setError('NPM tidak boleh kosong'); 
-      return false; 
+    if (!form.npm.trim()) {
+      setError('NPM tidak boleh kosong');
+      return false;
     }
-    if (!form.semester.trim()) { 
-      setError('Semester tidak boleh kosong'); 
-      return false; 
+    if (!form.semester.trim()) {
+      setError('Semester tidak boleh kosong');
+      return false;
     }
-    if (!form.tahun_ajaran.trim()) { 
-      setError('Tahun ajaran tidak boleh kosong'); 
-      return false; 
+    if (!form.tahun_ajaran.trim()) {
+      setError('Tahun ajaran tidak boleh kosong');
+      return false;
     }
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      setError('Format email tidak valid'); 
+      setError('Format email tidak valid');
       return false;
     }
     if (form.semester && (isNaN(form.semester) || +form.semester < 1 || +form.semester > 14)) {
-      setError('Semester harus berupa angka 1-14'); 
+      setError('Semester harus berupa angka 1-14');
       return false;
     }
     return true;
@@ -76,10 +76,10 @@ const AddMahasiswa = () => {
       };
 
       const response = await api.post('/mahasiswa', mahasiswaData);
-      
+
       if (response.data && response.data.data) {
         setSuccess('Mahasiswa berhasil ditambahkan!');
-        
+
         // Reset form after successful submission
         setForm({
           nama: '',
@@ -98,7 +98,7 @@ const AddMahasiswa = () => {
 
     } catch (err) {
       console.error('Error adding mahasiswa:', err);
-      
+
       if (err.response?.status === 401) {
         setError('Session expired. Please login again.');
         logout();
@@ -120,10 +120,10 @@ const AddMahasiswa = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
+    <div className="space-y-6">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">Tambah Mahasiswa Baru</h1>
             <p className="text-gray-600 mt-1">Tambahkan mahasiswa baru ke dalam sistem</p>
@@ -155,7 +155,7 @@ const AddMahasiswa = () => {
             </div>
           </div>
         )}
-        
+
         {/* Error Message */}
         {error && (
           <div className="mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
@@ -174,7 +174,7 @@ const AddMahasiswa = () => {
             <h2 className="text-lg font-semibold text-gray-900">Form Data Mahasiswa</h2>
             <p className="text-sm text-gray-600 mt-1">Lengkapi semua field yang diperlukan</p>
           </div>
-          
+
           <div className="p-6">
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Nama & NPM */}

@@ -5,7 +5,7 @@ import api from '../../api';
 const FaceScanComponent = () => {
   const navigate = useNavigate();
   const { mahasiswaId } = useParams();
-  
+
   // Core state
   const [mahasiswa, setMahasiswa] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -49,12 +49,12 @@ const FaceScanComponent = () => {
   const cleanup = () => {
     isMountedRef.current = false;
     clearIntervals();
-    
+
     if (scanStatus === 'scanning') {
       fetch('http://localhost:5000/api/face-scan/stop-capture', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' }
-      }).catch(() => {});
+      }).catch(() => { });
     }
   };
 
@@ -63,7 +63,7 @@ const FaceScanComponent = () => {
     try {
       setLoading(true);
       const response = await api.get(`/mahasiswa/${mahasiswaId}`);
-      
+
       if (response.data?.data) {
         setMahasiswa(response.data.data);
       } else {
@@ -79,13 +79,13 @@ const FaceScanComponent = () => {
   // Test camera connection
   const testCamera = async () => {
     if (!isMountedRef.current) return;
-    
+
     try {
       setServerStatus('testing');
       const response = await fetch('http://localhost:5000/api/face-scan/camera-test');
-      
+
       if (!isMountedRef.current) return;
-      
+
       if (response.ok) {
         const data = await response.json();
         if (data.status === 'success') {
@@ -109,7 +109,7 @@ const FaceScanComponent = () => {
   // Realtime camera feed (saat idle)
   const startRealtimeFeed = () => {
     if (!isMountedRef.current || realtimeIntervalRef.current) return;
-    
+
     realtimeIntervalRef.current = setInterval(async () => {
       if (!isMountedRef.current) {
         clearInterval(realtimeIntervalRef.current);
@@ -151,21 +151,21 @@ const FaceScanComponent = () => {
   // Initialize models
   const initializeModels = async () => {
     if (!isMountedRef.current) return false;
-    
+
     try {
       setScanStatus('initializing');
       const response = await fetch('http://localhost:5000/api/face-scan/init', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' }
       });
-      
+
       if (!isMountedRef.current) return false;
-      
+
       if (response.ok) {
         const data = await response.json();
         if (data.status === 'success') return true;
       }
-      
+
       setError('Gagal menginisialisasi model');
       return false;
     } catch (error) {
@@ -178,16 +178,16 @@ const FaceScanComponent = () => {
   // Start scanning process
   const startScanning = async () => {
     if (!isMountedRef.current) return;
-    
+
     stopRealtimeFeed();
-    
+
     // Reset state
     setCurrentPose(0);
     setCapturedCount(0);
     setPosePhotoCount(0);
     setError(null);
     embeddingsRef.current = [];
-    
+
     // Initialize and start
     const initialized = await initializeModels();
     if (!initialized) {
@@ -202,7 +202,7 @@ const FaceScanComponent = () => {
   // PISAHKAN PREVIEW DAN CAPTURE LOGIC
   const startCapturingForPose = (poseIndex) => {
     if (!isMountedRef.current) return;
-    
+
     // Clear existing intervals
     if (capturePreviewIntervalRef.current) {
       clearInterval(capturePreviewIntervalRef.current);
@@ -212,10 +212,10 @@ const FaceScanComponent = () => {
       clearInterval(captureLogicIntervalRef.current);
       captureLogicIntervalRef.current = null;
     }
-    
+
     const currentPoseStartIndex = poseIndex * photosPerPose;
     const targetPhotosForPose = currentPoseStartIndex + photosPerPose;
-    
+
     // PREVIEW INTERVAL (CEPAT) - Hanya untuk update UI
     capturePreviewIntervalRef.current = setInterval(async () => {
       if (!isMountedRef.current) {
@@ -240,7 +240,7 @@ const FaceScanComponent = () => {
 
         if (response.ok) {
           const data = await response.json();
-          
+
           if (data.status === 'success') {
             setCurrentFrame(data.frame_base64);
             setFaceDetected(data.face_detected);
@@ -275,10 +275,10 @@ const FaceScanComponent = () => {
 
         if (response.ok) {
           const data = await response.json();
-          
+
           if (data.status === 'success' && data.face_detected && data.embedding && embeddingsRef.current.length < targetPhotosForPose) {
             embeddingsRef.current.push(data.embedding);
-            
+
             const totalCount = embeddingsRef.current.length;
             setCapturedCount(totalCount);
             setPosePhotoCount(totalCount - currentPoseStartIndex);
@@ -331,16 +331,16 @@ const FaceScanComponent = () => {
   // Finalize and save scan
   const finalizeScan = async () => {
     if (!isMountedRef.current) return;
-    
+
     try {
       setScanStatus('saving');
       clearIntervals();
-      
+
       fetch('http://localhost:5000/api/face-scan/stop-capture', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' }
-      }).catch(() => {});
-      
+      }).catch(() => { });
+
       const response = await fetch('http://localhost:5000/api/face-scan/save-embeddings', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -403,7 +403,7 @@ const FaceScanComponent = () => {
 
   // Helper functions
   const getProgress = () => Math.min((capturedCount / totalEmbeddings) * 100, 100);
-  
+
   const getStatusConfig = (status) => {
     const configs = {
       connected: { color: 'bg-green-500', text: 'Server Terhubung' },
@@ -437,7 +437,7 @@ const FaceScanComponent = () => {
             Mulai Scan
           </button>
         );
-      
+
       case 'initializing':
         return (
           <button
@@ -447,7 +447,7 @@ const FaceScanComponent = () => {
             Menginisialisasi...
           </button>
         );
-      
+
       case 'scanning':
         return (
           <button
@@ -457,7 +457,7 @@ const FaceScanComponent = () => {
             Mengambil Foto... ({posePhotoCount}/{photosPerPose})
           </button>
         );
-      
+
       case 'pose_complete':
         return currentPose < poseNames.length - 1 ? (
           <button
@@ -474,7 +474,7 @@ const FaceScanComponent = () => {
             Selesai & Simpan
           </button>
         );
-      
+
       case 'saving':
         return (
           <button
@@ -484,7 +484,7 @@ const FaceScanComponent = () => {
             Menyimpan...
           </button>
         );
-      
+
       default:
         return (
           <button
@@ -532,7 +532,7 @@ const FaceScanComponent = () => {
   const statusConfig = getStatusConfig(serverStatus);
 
   return (
-    <div className="min-h-screen bg-gray-100 p-4">
+    <div className="space-y-6">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="bg-white rounded-lg shadow-md p-6 mb-6">
@@ -592,7 +592,7 @@ const FaceScanComponent = () => {
           {/* Camera View */}
           <div className="bg-white rounded-lg shadow-md p-6">
             <h2 className="text-xl font-semibold mb-4">Kamera</h2>
-            
+
             <div className="aspect-video bg-gray-200 rounded-lg overflow-hidden mb-4 relative">
               {currentFrame ? (
                 <>
@@ -601,13 +601,12 @@ const FaceScanComponent = () => {
                     alt="Current frame"
                     className="w-full h-full object-cover"
                   />
-                  
-                  <div className={`absolute top-2 right-2 px-2 py-1 rounded text-sm text-white ${
-                    faceDetected ? 'bg-green-500' : 'bg-red-500'
-                  }`}>
+
+                  <div className={`absolute top-2 right-2 px-2 py-1 rounded text-sm text-white ${faceDetected ? 'bg-green-500' : 'bg-red-500'
+                    }`}>
                     {faceDetected ? 'Wajah Terdeteksi' : 'Wajah Tidak Terdeteksi'}
                   </div>
-                  
+
                   {(scanStatus === 'scanning' || scanStatus === 'pose_complete') && (
                     <div className="absolute top-2 left-2 bg-blue-500 text-white px-3 py-2 rounded">
                       <div className="font-semibold">{poseNames[currentPose]}</div>
@@ -618,33 +617,33 @@ const FaceScanComponent = () => {
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-gray-500">
                   <p>
-                    {serverStatus === 'connected' 
-                      ? 'Memulai kamera...' 
+                    {serverStatus === 'connected'
+                      ? 'Memulai kamera...'
                       : 'Kamera tidak aktif'
                     }
                   </p>
                 </div>
               )}
             </div>
-            
+
             {/* Controls */}
             <div className="flex justify-center">
               {renderControls()}
             </div>
-            
+
             {/* Status Messages */}
             {scanStatus === 'pose_complete' && (
               <div className="mt-3 p-3 bg-green-50 border border-green-200 rounded-lg">
                 <p className="text-green-800 text-sm text-center font-medium">
                   ✅ Pose "{poseNames[currentPose]}" selesai! ({photosPerPose} foto berhasil diambil)
-                  {currentPose < poseNames.length - 1 
-                    ? ' Klik "Pose Selanjutnya" untuk melanjutkan.' 
+                  {currentPose < poseNames.length - 1
+                    ? ' Klik "Pose Selanjutnya" untuk melanjutkan.'
                     : ' Klik "Selesai & Simpan" untuk menyelesaikan scan.'
                   }
                 </p>
               </div>
             )}
-            
+
             {scanStatus === 'scanning' && (
               <div className="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
                 <p className="text-blue-800 text-sm text-center">
@@ -657,7 +656,7 @@ const FaceScanComponent = () => {
           {/* Status Panel */}
           <div className="bg-white rounded-lg shadow-md p-6">
             <h2 className="text-xl font-semibold mb-4">Status Scan</h2>
-            
+
             {/* Progress Bar */}
             <div className="mb-6">
               <div className="flex justify-between text-sm text-gray-600 mb-1">
@@ -677,18 +676,18 @@ const FaceScanComponent = () => {
               <div className="flex justify-between">
                 <span className="text-gray-600">Pose Saat Ini:</span>
                 <span className="font-semibold">
-                  {(scanStatus === 'scanning' || scanStatus === 'pose_complete') 
-                    ? `${currentPose + 1}. ${poseNames[currentPose]}` 
+                  {(scanStatus === 'scanning' || scanStatus === 'pose_complete')
+                    ? `${currentPose + 1}. ${poseNames[currentPose]}`
                     : '-'
                   }
                 </span>
               </div>
-              
+
               <div className="flex justify-between">
                 <span className="text-gray-600">Foto Pose Ini:</span>
                 <span className="font-semibold">{posePhotoCount}/{photosPerPose}</span>
               </div>
-              
+
               <div className="flex justify-between">
                 <span className="text-gray-600">Total Foto:</span>
                 <span className="font-semibold">{capturedCount}/{totalEmbeddings}</span>
@@ -718,23 +717,21 @@ const FaceScanComponent = () => {
                 <div className="space-y-2">
                   {poseNames.map((pose, index) => {
                     const startPhoto = index * photosPerPose;
-                    const posePhotosCount = Math.max(0, 
+                    const posePhotosCount = Math.max(0,
                       Math.min(photosPerPose, capturedCount - startPhoto)
                     );
                     const isCompleted = posePhotosCount >= photosPerPose;
                     const isCurrent = index === currentPose;
-                    
+
                     return (
-                      <div key={index} className={`flex items-center justify-between p-2 rounded ${
-                        isCurrent ? 'bg-blue-100 border border-blue-300' : 
-                        isCompleted ? 'bg-green-100' : 'bg-gray-50'
-                      }`}>
+                      <div key={index} className={`flex items-center justify-between p-2 rounded ${isCurrent ? 'bg-blue-100 border border-blue-300' :
+                          isCompleted ? 'bg-green-100' : 'bg-gray-50'
+                        }`}>
                         <div className="flex items-center">
-                          <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3 ${
-                            isCompleted ? 'bg-green-500 text-white' :
-                            isCurrent ? 'bg-blue-500 text-white' :
-                            'bg-gray-300 text-gray-600'
-                          }`}>
+                          <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-3 ${isCompleted ? 'bg-green-500 text-white' :
+                              isCurrent ? 'bg-blue-500 text-white' :
+                                'bg-gray-300 text-gray-600'
+                            }`}>
                             {isCompleted ? '✓' : index + 1}
                           </div>
                           <span className={`text-sm ${isCurrent ? 'font-semibold' : ''}`}>
@@ -745,12 +742,11 @@ const FaceScanComponent = () => {
                           <span className="text-xs text-gray-600">{posePhotosCount}/{photosPerPose}</span>
                           <div className="w-16 bg-gray-200 rounded-full h-2">
                             <div
-                              className={`h-2 rounded-full transition-all ${
-                                isCompleted ? 'bg-green-500' :
-                                isCurrent ? 'bg-blue-500' : 'bg-gray-400'
-                              }`}
-                              style={{ 
-                                width: `${(posePhotosCount / photosPerPose) * 100}%` 
+                              className={`h-2 rounded-full transition-all ${isCompleted ? 'bg-green-500' :
+                                  isCurrent ? 'bg-blue-500' : 'bg-gray-400'
+                                }`}
+                              style={{
+                                width: `${(posePhotosCount / photosPerPose) * 100}%`
                               }}
                             ></div>
                           </div>

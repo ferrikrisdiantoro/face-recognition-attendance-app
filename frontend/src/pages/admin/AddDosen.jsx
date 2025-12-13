@@ -27,7 +27,7 @@ const AddDosen = () => {
       ...prev,
       [name]: value
     }));
-    
+
     // Clear error when user starts typing
     if (error) setError('');
   };
@@ -66,7 +66,7 @@ const AddDosen = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!validateForm()) return;
 
     try {
@@ -91,7 +91,7 @@ const AddDosen = () => {
       console.log('API Response:', response.data);
 
       setSuccess('Dosen berhasil ditambahkan!');
-      
+
       // Reset form
       setForm({
         nama: '',
@@ -109,7 +109,7 @@ const AddDosen = () => {
 
     } catch (err) {
       console.error('Error adding dosen:', err);
-      
+
       // Handle different error types
       if (err.response?.status === 401) {
         setError('Session expired. Please login again.');
@@ -132,10 +132,10 @@ const AddDosen = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
+    <div className="space-y-6">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">Tambah Dosen Baru</h1>
             <p className="text-gray-600 mt-1">Tambahkan dosen baru ke dalam sistem</p>
@@ -186,7 +186,7 @@ const AddDosen = () => {
             <h2 className="text-lg font-semibold text-gray-900">Form Data Dosen</h2>
             <p className="text-sm text-gray-600 mt-1">Lengkapi semua field yang diperlukan</p>
           </div>
-          
+
           <div className="p-6">
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Nama */}

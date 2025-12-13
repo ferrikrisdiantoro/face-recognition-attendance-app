@@ -6,7 +6,7 @@ import api from '../../api';
 const AddKelasKeMataKuliah = () => {
   const { mataKuliahId } = useParams(); // Get mata kuliah ID from URL params
   const navigate = useNavigate();
-  
+
   const [mataKuliah, setMataKuliah] = useState(null);
   const [availableKelas, setAvailableKelas] = useState([]);
   const [assignedKelas, setAssignedKelas] = useState([]);
@@ -21,10 +21,10 @@ const AddKelasKeMataKuliah = () => {
     try {
       setLoading(true);
       setError('');
-      
+
       // PERBAIKAN: Gunakan endpoint yang benar
       const response = await api.get(`/mata-kuliah/${mataKuliahId}/manage-kelas`);
-      
+
       if (response.data.success) {
         setMataKuliah(response.data.mata_kuliah);
         setAssignedKelas(response.data.assigned_kelas);
@@ -54,9 +54,9 @@ const AddKelasKeMataKuliah = () => {
       setSubmitting(true);
       setError('');
       setSuccess('');
-      
+
       const response = await api.post(`/mata-kuliah/${mataKuliahId}/kelas/${kelasId}`);
-      
+
       if (response.data.success) {
         // Move the class from available to assigned
         const kelasToMove = availableKelas.find(k => k.id === kelasId);
@@ -64,7 +64,7 @@ const AddKelasKeMataKuliah = () => {
           setAssignedKelas(prev => [...prev, kelasToMove]);
           setAvailableKelas(prev => prev.filter(k => k.id !== kelasId));
         }
-        
+
         setSuccess('Kelas berhasil ditambahkan ke mata kuliah');
         setTimeout(() => setSuccess(''), 3000);
       } else {
@@ -84,9 +84,9 @@ const AddKelasKeMataKuliah = () => {
       setSubmitting(true);
       setError('');
       setSuccess('');
-      
+
       const response = await api.delete(`/mata-kuliah/${mataKuliahId}/kelas/${kelasId}`);
-      
+
       if (response.data.success) {
         // Move the class from assigned back to available
         const kelasToMove = assignedKelas.find(k => k.id === kelasId);
@@ -94,7 +94,7 @@ const AddKelasKeMataKuliah = () => {
           setAvailableKelas(prev => [...prev, kelasToMove]);
           setAssignedKelas(prev => prev.filter(k => k.id !== kelasId));
         }
-        
+
         setSuccess('Kelas berhasil dihapus dari mata kuliah');
         setTimeout(() => setSuccess(''), 3000);
       } else {
@@ -118,8 +118,8 @@ const AddKelasKeMataKuliah = () => {
   }, [mataKuliahId]);
 
   // Filter classes based on search term
-  const filteredAvailableKelas = availableKelas.filter(k => 
-    !searchTerm || 
+  const filteredAvailableKelas = availableKelas.filter(k =>
+    !searchTerm ||
     k.nama_kelas.toLowerCase().includes(searchTerm.toLowerCase()) ||
     k.semester?.toString().includes(searchTerm) ||
     k.tahun_ajaran?.toLowerCase().includes(searchTerm.toLowerCase())
@@ -146,7 +146,7 @@ const AddKelasKeMataKuliah = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
+    <div className="space-y-6">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
@@ -241,7 +241,7 @@ const AddKelasKeMataKuliah = () => {
               </h3>
               <p className="text-sm text-gray-600 mt-1">Klik untuk menambahkan kelas ke mata kuliah</p>
             </div>
-            
+
             <div className="max-h-96 overflow-y-auto">
               {filteredAvailableKelas.length === 0 ? (
                 <div className="p-6 text-center text-gray-500">
@@ -292,7 +292,7 @@ const AddKelasKeMataKuliah = () => {
               </h3>
               <p className="text-sm text-gray-600 mt-1">Kelas yang sudah terdaftar pada mata kuliah ini</p>
             </div>
-            
+
             <div className="max-h-96 overflow-y-auto">
               {filteredAssignedKelas.length === 0 ? (
                 <div className="p-6 text-center text-gray-500">
@@ -348,7 +348,7 @@ const AddKelasKeMataKuliah = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="bg-white rounded-lg shadow p-4">
             <div className="flex items-center">
               <div className="p-3 bg-green-100 rounded-lg">
@@ -360,7 +360,7 @@ const AddKelasKeMataKuliah = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="bg-white rounded-lg shadow p-4">
             <div className="flex items-center">
               <div className="p-3 bg-orange-100 rounded-lg">

@@ -51,7 +51,7 @@ const AddStudentToClass = () => {
       // Handle all students data
       if (allStudentsResponse.status === 'fulfilled') {
         const allStudents = allStudentsResponse.value.data.data || [];
-        
+
         // Handle students in class data
         let studentsInClassIds = [];
         if (studentsInClassResponse.status === 'fulfilled') {
@@ -61,7 +61,7 @@ const AddStudentToClass = () => {
         }
 
         // Filter available students (exclude those already in class)
-        const available = allStudents.filter(student => 
+        const available = allStudents.filter(student =>
           !studentsInClassIds.includes(student.id)
         );
         setAvailableStudents(available);
@@ -101,7 +101,7 @@ const AddStudentToClass = () => {
           setStudentsInClass(prev => [...prev, studentToMove]);
           setAvailableStudents(prev => prev.filter(s => s.id !== studentId));
         }
-        
+
         setSuccess('Mahasiswa berhasil ditambahkan ke kelas');
         setTimeout(() => setSuccess(null), 3000);
       } else {
@@ -131,7 +131,7 @@ const AddStudentToClass = () => {
           setAvailableStudents(prev => [...prev, studentToMove]);
           setStudentsInClass(prev => prev.filter(s => s.id !== studentId));
         }
-        
+
         setSuccess('Mahasiswa berhasil dihapus dari kelas');
         setTimeout(() => setSuccess(null), 3000);
       } else {
@@ -174,7 +174,7 @@ const AddStudentToClass = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
+    <div className="space-y-6">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
@@ -268,7 +268,7 @@ const AddStudentToClass = () => {
               </h3>
               <p className="text-sm text-gray-600 mt-1">Klik untuk menambahkan mahasiswa ke kelas</p>
             </div>
-            
+
             <div className="max-h-96 overflow-y-auto">
               {filteredAvailableStudents.length === 0 ? (
                 <div className="p-6 text-center text-gray-500">
@@ -323,7 +323,7 @@ const AddStudentToClass = () => {
               </h3>
               <p className="text-sm text-gray-600 mt-1">Mahasiswa yang sudah terdaftar dalam kelas ini</p>
             </div>
-            
+
             <div className="max-h-96 overflow-y-auto">
               {filteredStudentsInClass.length === 0 ? (
                 <div className="p-6 text-center text-gray-500">
@@ -383,7 +383,7 @@ const AddStudentToClass = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="bg-white rounded-lg shadow p-4">
             <div className="flex items-center">
               <div className="p-3 bg-green-100 rounded-lg">
@@ -395,7 +395,7 @@ const AddStudentToClass = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="bg-white rounded-lg shadow p-4">
             <div className="flex items-center">
               <div className="p-3 bg-orange-100 rounded-lg">

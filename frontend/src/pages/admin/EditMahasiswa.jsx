@@ -32,7 +32,7 @@ const EditMahasiswa = () => {
       setError('');
 
       const response = await api.get(`/mahasiswa/${id}`);
-      
+
       if (response.data && response.data.data) {
         const mahasiswa = response.data.data;
         const formData = {
@@ -48,10 +48,10 @@ const EditMahasiswa = () => {
       } else {
         setError('Data mahasiswa tidak ditemukan');
       }
-      
+
     } catch (err) {
       console.error('Error fetching mahasiswa:', err);
-      
+
       if (err.response?.status === 401) {
         setError('Sesi expired. Silakan login kembali.');
         logout();
@@ -97,28 +97,28 @@ const EditMahasiswa = () => {
   };
 
   const validateForm = () => {
-    if (!form.nama.trim()) { 
-      setError('Nama tidak boleh kosong'); 
-      return false; 
+    if (!form.nama.trim()) {
+      setError('Nama tidak boleh kosong');
+      return false;
     }
-    if (!form.npm.trim()) { 
-      setError('NPM tidak boleh kosong'); 
-      return false; 
+    if (!form.npm.trim()) {
+      setError('NPM tidak boleh kosong');
+      return false;
     }
-    if (!form.semester.trim()) { 
-      setError('Semester tidak boleh kosong'); 
-      return false; 
+    if (!form.semester.trim()) {
+      setError('Semester tidak boleh kosong');
+      return false;
     }
-    if (!form.tahun_ajaran.trim()) { 
-      setError('Tahun ajaran tidak boleh kosong'); 
-      return false; 
+    if (!form.tahun_ajaran.trim()) {
+      setError('Tahun ajaran tidak boleh kosong');
+      return false;
     }
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      setError('Format email tidak valid'); 
+      setError('Format email tidak valid');
       return false;
     }
     if (form.semester && (isNaN(form.semester) || +form.semester < 1 || +form.semester > 14)) {
-      setError('Semester harus berupa angka 1-14'); 
+      setError('Semester harus berupa angka 1-14');
       return false;
     }
     return true;
@@ -143,7 +143,7 @@ const EditMahasiswa = () => {
       };
 
       const response = await api.put(`/mahasiswa/${id}`, mahasiswaData);
-      
+
       setSuccess('Data mahasiswa berhasil diperbarui!');
       setOriginalData(form);
 
@@ -154,7 +154,7 @@ const EditMahasiswa = () => {
 
     } catch (err) {
       console.error('Error updating mahasiswa:', err);
-      
+
       if (err.response?.status === 401) {
         setError('Session expired. Silakan login ulang.');
         logout();
@@ -247,11 +247,11 @@ const EditMahasiswa = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
+    <div className="space-y-6">
       <div className="max-w-4xl mx-auto">
-        
+
         {/* Header */}
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
           <div className="flex items-center space-x-4">
             <button
               onClick={() => navigate('/admin/semua-mahasiswa')}
@@ -299,7 +299,7 @@ const EditMahasiswa = () => {
             </div>
           </div>
         )}
-        
+
         {error && (
           <div className="mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
             <div className="flex items-center">
@@ -317,7 +317,7 @@ const EditMahasiswa = () => {
             <h2 className="text-lg font-semibold text-gray-900">Data Wajah</h2>
             <p className="text-sm text-gray-600 mt-1">Kelola data wajah untuk sistem pengenalan</p>
           </div>
-          
+
           <div className="p-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-4">
@@ -345,7 +345,7 @@ const EditMahasiswa = () => {
                   </div>
                 )}
               </div>
-              
+
               <div className="flex space-x-3">
                 {faceData && (
                   <button
@@ -358,18 +358,17 @@ const EditMahasiswa = () => {
                 )}
                 <button
                   onClick={handleFaceScan}
-                  className={`flex items-center px-4 py-2 rounded-lg transition-colors ${
-                    faceData 
-                      ? 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200' 
+                  className={`flex items-center px-4 py-2 rounded-lg transition-colors ${faceData
+                      ? 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200'
                       : 'bg-blue-100 text-blue-700 hover:bg-blue-200'
-                  }`}
+                    }`}
                 >
                   <Camera className="w-4 h-4 mr-2" />
                   {faceData ? 'Scan Ulang' : 'Mulai Scan'}
                 </button>
               </div>
             </div>
-            
+
             {faceData && (
               <div className="mt-4 p-3 bg-green-50 rounded-lg">
                 <div className="text-sm text-green-800">
@@ -388,7 +387,7 @@ const EditMahasiswa = () => {
             <h2 className="text-lg font-semibold text-gray-900">Form Edit Data Mahasiswa</h2>
             <p className="text-sm text-gray-600 mt-1">Ubah data yang diperlukan dan simpan perubahan</p>
           </div>
-          
+
           <div className="p-6 space-y-6">
             {/* Nama & NPM */}
             <div className="grid md:grid-cols-2 gap-6">
@@ -517,11 +516,10 @@ const EditMahasiswa = () => {
               </button>
               <button
                 type="submit"
-                className={`px-6 py-2 rounded-lg text-white font-medium transition-colors flex items-center ${
-                  hasChanges && !saving
+                className={`px-6 py-2 rounded-lg text-white font-medium transition-colors flex items-center ${hasChanges && !saving
                     ? 'bg-blue-600 hover:bg-blue-700'
                     : 'bg-gray-400 cursor-not-allowed'
-                }`}
+                  }`}
                 disabled={!hasChanges || saving}
               >
                 {saving ? (

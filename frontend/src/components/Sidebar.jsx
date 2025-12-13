@@ -92,10 +92,10 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
             {/* Sidebar Container */}
             <aside
                 className={`fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-surface-200 transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 ${isOpen ? 'translate-x-0' : '-translate-x-full'
-                    }`}
+                    } flex flex-col h-screen lg:h-auto`}
             >
                 {/* Header */}
-                <div className="h-16 flex items-center justify-between px-6 border-b border-surface-100">
+                <div className="h-16 flex-none flex items-center justify-between px-6 border-b border-surface-100">
                     <div className="flex items-center space-x-2">
                         <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
                             <Camera className="w-5 h-5 text-white" />
@@ -111,7 +111,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                 </div>
 
                 {/* User Profile Summary */}
-                <div className="p-4 mx-4 mt-4 bg-surface-50 rounded-xl border border-surface-100">
+                <div className="p-4 mx-4 mt-4 bg-surface-50 rounded-xl border border-surface-100 flex-none">
                     <div className="flex items-center space-x-3">
                         <div className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold">
                             {user?.nama ? user.nama.charAt(0).toUpperCase() : 'U'}
@@ -128,13 +128,13 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                 </div>
 
                 {/* Navigation */}
-                <div className="px-2 py-4 overflow-y-auto h-[calc(100vh-160px)]">
+                <div className="px-2 py-4 overflow-y-auto flex-1">
                     {user?.role === 'admin' && <AdminLinks />}
                     {user?.role === 'dosen' && <LecturerLinks />}
                 </div>
 
                 {/* Footer / Logout */}
-                <div className="absolute bottom-0 w-full p-4 border-t border-surface-100 bg-white">
+                <div className="w-full p-4 border-t border-surface-100 bg-white flex-none">
                     <button
                         onClick={handleLogout}
                         className="flex items-center w-full px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors"

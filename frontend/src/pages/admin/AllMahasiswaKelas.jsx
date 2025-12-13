@@ -28,10 +28,10 @@ const ClassStudents = () => {
       // Fetch students in class
       const studentsResponse = await api.get(`/classes/${classId}/mahasiswa`);
       setStudentsInClass(studentsResponse.data.students || []);
-      
+
     } catch (err) {
       console.error('Error fetching class data:', err);
-      
+
       if (err.response?.status === 401) {
         setError('Sesi expired. Silakan login kembali.');
         logout();
@@ -47,16 +47,16 @@ const ClassStudents = () => {
   const handleRemoveStudent = async (studentId) => {
     try {
       setError('');
-      
+
       await api.delete(`/classes/${classId}/mahasiswa/${studentId}`);
-      
+
       // Remove from local state
       setStudentsInClass(prev => prev.filter(s => s.id !== studentId));
       setDeleteConfirm(null);
-      
+
     } catch (err) {
       console.error('Error removing student:', err);
-      
+
       if (err.response?.status === 401) {
         setError('Sesi expired. Silakan login kembali.');
         logout();
@@ -72,7 +72,7 @@ const ClassStudents = () => {
   }, [classId]);
 
   // Filter students based on search
-  const filteredStudents = studentsInClass.filter(student => 
+  const filteredStudents = studentsInClass.filter(student =>
     student.nama.toLowerCase().includes(searchTerm.toLowerCase()) ||
     student.npm.toLowerCase().includes(searchTerm.toLowerCase()) ||
     (student.email && student.email.toLowerCase().includes(searchTerm.toLowerCase()))
@@ -90,11 +90,11 @@ const ClassStudents = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 lg:p-8">
+    <div className="space-y-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
               <button
                 onClick={() => navigate('/admin/semua-kelas')}
@@ -108,7 +108,7 @@ const ClassStudents = () => {
               </h1>
               {classData && (
                 <p className="text-gray-600 mt-2">
-                  Kelas: <span className="font-semibold">{classData.nama_kelas}</span> - 
+                  Kelas: <span className="font-semibold">{classData.nama_kelas}</span> -
                   Semester {classData.semester} - {classData.tahun_ajaran}
                 </p>
               )}
@@ -138,7 +138,7 @@ const ClassStudents = () => {
         )}
 
         {/* Statistics */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
           <div className="bg-white rounded-lg shadow p-6">
             <div className="flex items-center">
               <div className="p-3 bg-blue-100 rounded-lg">
@@ -150,7 +150,7 @@ const ClassStudents = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="bg-white rounded-lg shadow p-6">
             <div className="flex items-center">
               <div className="p-3 bg-green-100 rounded-lg">
@@ -162,7 +162,7 @@ const ClassStudents = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="bg-white rounded-lg shadow p-6">
             <div className="flex items-center">
               <div className="p-3 bg-purple-100 rounded-lg">
@@ -208,7 +208,7 @@ const ClassStudents = () => {
               </button>
             </div>
           </div>
-          
+
           {filteredStudents.length === 0 ? (
             <div className="p-8 text-center text-gray-500">
               <Users className="w-12 h-12 mx-auto mb-4 text-gray-400" />

@@ -25,9 +25,9 @@ const EditKelas = () => {
       try {
         setFetchingData(true);
         setError('');
-        
+
         const response = await api.get(`/classes/${id}`);
-        
+
         if (response.data) {
           setFormData({
             nama_kelas: response.data.nama_kelas || '',
@@ -37,7 +37,7 @@ const EditKelas = () => {
         }
       } catch (err) {
         console.error('Error fetching kelas data:', err);
-        
+
         if (err.response?.status === 401) {
           setError('Sesi expired. Silakan login kembali.');
           logout();
@@ -73,7 +73,7 @@ const EditKelas = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     // Validasi form
     if (!formData.nama_kelas || !formData.semester || !formData.tahun_ajaran) {
       setError('Semua field harus diisi');
@@ -92,19 +92,19 @@ const EditKelas = () => {
 
       // PERBAIKAN: Gunakan PUT request untuk update, bukan POST
       const response = await api.put(`/classes/${id}`, formData);
-      
+
       if (response.data) {
         setSuccess('Kelas berhasil diperbarui!');
-        
+
         // Redirect setelah 2 detik
         setTimeout(() => {
           navigate('/admin/semua-kelas');
         }, 2000);
       }
-      
+
     } catch (err) {
       console.error('Error updating kelas:', err);
-      
+
       if (err.response?.status === 401) {
         setError('Sesi expired. Silakan login kembali.');
         logout();
@@ -127,11 +127,11 @@ const EditKelas = () => {
   const generateTahunAjaranOptions = () => {
     const currentYear = new Date().getFullYear();
     const options = [];
-    
+
     for (let i = currentYear - 5; i <= currentYear + 5; i++) {
       options.push(`${i}/${i + 1}`);
     }
-    
+
     return options;
   };
 
@@ -152,7 +152,7 @@ const EditKelas = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
+    <div className="space-y-6">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex items-center mb-6">

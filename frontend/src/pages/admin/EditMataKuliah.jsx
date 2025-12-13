@@ -33,7 +33,7 @@ const EditMataKuliah = () => {
     try {
       setLoadingDosen(true);
       const response = await api.get('/dosen/alldosen');
-      
+
       if (response.data && response.data.data) {
         setDosenList(response.data.data);
       }
@@ -55,7 +55,7 @@ const EditMataKuliah = () => {
       setError('');
 
       const response = await api.get(`/mata-kuliah/${id}`);
-      
+
       if (response.data && response.data.mata_kuliah) {
         const mataKuliah = response.data.mata_kuliah;
         setFormData({
@@ -69,10 +69,10 @@ const EditMataKuliah = () => {
       } else {
         setError('Data mata kuliah tidak ditemukan');
       }
-      
+
     } catch (err) {
       console.error('Error fetching mata kuliah:', err);
-      
+
       if (err.response?.status === 401) {
         setError('Sesi expired. Silakan login kembali.');
         logout();
@@ -97,7 +97,7 @@ const EditMataKuliah = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     // Validasi form
     if (!formData.kode || !formData.nama || !formData.sks || !formData.semester || !formData.tahun_ajaran || !formData.dosen_id) {
       setError('Semua field wajib diisi');
@@ -128,19 +128,19 @@ const EditMataKuliah = () => {
       };
 
       const response = await api.put(`/mata-kuliah/${id}`, submitData);
-      
+
       if (response.data) {
         setSuccess('Mata kuliah berhasil diperbarui!');
-        
+
         // Redirect setelah 2 detik
         setTimeout(() => {
           navigate('/admin/semua-matakuliah');
         }, 2000);
       }
-      
+
     } catch (err) {
       console.error('Error updating mata kuliah:', err);
-      
+
       if (err.response?.status === 401) {
         setError('Sesi expired. Silakan login kembali.');
         logout();
@@ -161,13 +161,13 @@ const EditMataKuliah = () => {
   const generateTahunAjaran = () => {
     const currentYear = new Date().getFullYear();
     const options = [];
-    
+
     for (let i = -2; i <= 2; i++) {
       const year = currentYear + i;
       const nextYear = year + 1;
       options.push(`${year}/${nextYear}`);
     }
-    
+
     return options;
   };
 
@@ -194,7 +194,7 @@ const EditMataKuliah = () => {
               <p className="text-gray-600 mt-1">Memuat data mata kuliah...</p>
             </div>
           </div>
-          
+
           <div className="bg-white rounded-lg shadow p-8 text-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
             <p className="mt-4 text-gray-600">Memuat data mata kuliah...</p>
@@ -205,7 +205,7 @@ const EditMataKuliah = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
+    <div className="space-y-6">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex items-center mb-6">

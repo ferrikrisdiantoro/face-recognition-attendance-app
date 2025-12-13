@@ -31,7 +31,7 @@ const AddMataKuliah = () => {
     try {
       setLoadingDosen(true);
       const response = await api.get('/dosen/alldosen');
-      
+
       if (response.data && response.data.data) {
         setDosenList(response.data.data);
       }
@@ -56,7 +56,7 @@ const AddMataKuliah = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     // Validasi form
     if (!formData.kode || !formData.nama || !formData.sks || !formData.semester || !formData.tahun_ajaran || !formData.dosen_id) {
       setError('Semua field wajib diisi');
@@ -87,10 +87,10 @@ const AddMataKuliah = () => {
       };
 
       const response = await api.post('/mata-kuliah/', submitData);
-      
+
       if (response.data && response.data.success) {
         setSuccess('Mata kuliah berhasil ditambahkan!');
-        
+
         // Reset form
         setFormData({
           kode: '',
@@ -106,10 +106,10 @@ const AddMataKuliah = () => {
           navigate('/admin/semua-matakuliah');
         }, 2000);
       }
-      
+
     } catch (err) {
       console.error('Error creating mata kuliah:', err);
-      
+
       if (err.response?.status === 401) {
         setError('Sesi expired. Silakan login kembali.');
         logout();
@@ -130,18 +130,18 @@ const AddMataKuliah = () => {
   const generateTahunAjaran = () => {
     const currentYear = new Date().getFullYear();
     const options = [];
-    
+
     for (let i = -2; i <= 2; i++) {
       const year = currentYear + i;
       const nextYear = year + 1;
       options.push(`${year}/${nextYear}`);
     }
-    
+
     return options;
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
+    <div className="space-y-6">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex items-center mb-6">

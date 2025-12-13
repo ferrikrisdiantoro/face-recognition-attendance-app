@@ -6,7 +6,7 @@ import api from '../../api';
 const AdminDashboard = () => {
   const { user, logout } = useAuthStore();
   const navigate = useNavigate();
-  
+
   // State untuk menyimpan data dari database
   const [dashboardData, setDashboardData] = useState({
     totalDosen: 0,
@@ -25,7 +25,7 @@ const AdminDashboard = () => {
     const fetchDashboardData = async () => {
       try {
         setDashboardData(prev => ({ ...prev, isLoading: true, error: null }));
-        
+
         // Fetch data secara paralel
         const [dosenResponse, mahasiswaResponse, kelasResponse, mataKuliahResponse] = await Promise.allSettled([
           api.get('/dosen/alldosen'),
@@ -35,17 +35,17 @@ const AdminDashboard = () => {
         ]);
 
         // Process hasil dari masing-masing request
-        const totalDosen = dosenResponse.status === 'fulfilled' ? 
+        const totalDosen = dosenResponse.status === 'fulfilled' ?
           (dosenResponse.value.data.total || dosenResponse.value.data.data?.length || 0) : 0;
-        
-        const totalMahasiswa = mahasiswaResponse.status === 'fulfilled' ? 
+
+        const totalMahasiswa = mahasiswaResponse.status === 'fulfilled' ?
           (mahasiswaResponse.value.data.total || mahasiswaResponse.value.data.data?.length || 0) : 0;
 
         // PERBAIKAN: Menangani response dari /api/classes/all yang mengembalikan {classes: [...]}
-        const totalKelas = kelasResponse.status === 'fulfilled' ? 
+        const totalKelas = kelasResponse.status === 'fulfilled' ?
           (kelasResponse.value.data.total || kelasResponse.value.data.classes?.length || 0) : 0;
 
-        const totalMataKuliah = mataKuliahResponse.status === 'fulfilled' ? 
+        const totalMataKuliah = mataKuliahResponse.status === 'fulfilled' ?
           (mataKuliahResponse.value.data.total || mataKuliahResponse.value.data.mata_kuliah?.length || 0) : 0;
 
         // Hitung data face scan dari data mahasiswa
@@ -122,7 +122,7 @@ const AdminDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 lg:p-8">
+    <div className="space-y-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-8">
@@ -147,7 +147,7 @@ const AdminDashboard = () => {
         )}
 
         {/* Quick Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {/* Total Dosen */}
           <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
             <div className="flex items-center justify-between">
@@ -238,9 +238,9 @@ const AdminDashboard = () => {
           <div className="px-6 py-4 border-b border-gray-200">
             <h2 className="text-lg font-semibold text-gray-900">Menu Manajemen</h2>
           </div>
-          
+
           <div className="p-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {/* Card untuk Dosen */}
               <div
                 onClick={() => handleNavigation('/admin/semua-dosen')}

@@ -14,11 +14,11 @@ const AllMataKuliah = () => {
   const [filterTahunAjaran, setFilterTahunAjaran] = useState('');
   const [deleteConfirm, setDeleteConfirm] = useState(null);
   const [dosenList, setDosenList] = useState([]);
-  
+
   // Pagination states
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
-  
+
   const { logout } = useAuthStore();
   const navigate = useNavigate();
 
@@ -26,7 +26,7 @@ const AllMataKuliah = () => {
   const fetchDosenList = async () => {
     try {
       const response = await api.get('/dosen/alldosen');
-      
+
       if (response.data && response.data.data) {
         setDosenList(response.data.data);
       }
@@ -41,16 +41,16 @@ const AllMataKuliah = () => {
       setError('');
 
       const response = await api.get('/mata-kuliah/all');
-      
+
       if (response.data && response.data.mata_kuliah) {
         setMataKuliahList(response.data.mata_kuliah);
       } else {
         setMataKuliahList([]);
       }
-      
+
     } catch (err) {
       console.error('Error fetching mata kuliah:', err);
-      
+
       if (err.response?.status === 401) {
         setError('Sesi expired. Silakan login kembali.');
         logout();
@@ -66,22 +66,22 @@ const AllMataKuliah = () => {
   const handleDelete = async (id) => {
     try {
       setError('');
-      
+
       await api.delete(`/mata-kuliah/${id}`);
-      
+
       // Remove from local state
       setMataKuliahList(prev => prev.filter(mk => mk.id !== id));
       setDeleteConfirm(null);
-      
+
       // Adjust current page if necessary
       const newTotalPages = Math.ceil((filteredMataKuliah.length - 1) / itemsPerPage);
       if (currentPage > newTotalPages && newTotalPages > 0) {
         setCurrentPage(newTotalPages);
       }
-      
+
     } catch (err) {
       console.error('Error deleting mata kuliah:', err);
-      
+
       if (err.response?.status === 401) {
         setError('Sesi expired. Silakan login kembali.');
         logout();
@@ -114,24 +114,24 @@ const AllMataKuliah = () => {
   // Filter mata kuliah berdasarkan pencarian dan filter
   const filteredMataKuliah = mataKuliahList.filter(mk => {
     const dosenName = getDosenName(mk.dosen_id);
-    
-    const matchSearch = !searchTerm || 
+
+    const matchSearch = !searchTerm ||
       (mk.nama && mk.nama.toLowerCase().includes(searchTerm.toLowerCase())) ||
       (mk.kode && mk.kode.toLowerCase().includes(searchTerm.toLowerCase())) ||
       (mk.semester && mk.semester.toString().includes(searchTerm)) ||
       (mk.sks && mk.sks.toString().includes(searchTerm)) ||
       (mk.tahun_ajaran && mk.tahun_ajaran.toLowerCase().includes(searchTerm.toLowerCase())) ||
       (dosenName && dosenName.toLowerCase().includes(searchTerm.toLowerCase()));
-    
-    const matchSemester = !filterSemester || 
+
+    const matchSemester = !filterSemester ||
       mk.semester?.toString() === filterSemester;
-    
-    const matchSks = !filterSks || 
+
+    const matchSks = !filterSks ||
       mk.sks?.toString() === filterSks;
-    
-    const matchTahunAjaran = !filterTahunAjaran || 
+
+    const matchTahunAjaran = !filterTahunAjaran ||
       mk.tahun_ajaran === filterTahunAjaran;
-    
+
     return matchSearch && matchSemester && matchSks && matchTahunAjaran;
   });
 
@@ -172,7 +172,7 @@ const AllMataKuliah = () => {
   const getPageNumbers = () => {
     const pages = [];
     const maxVisiblePages = 5;
-    
+
     if (totalPages <= maxVisiblePages) {
       for (let i = 1; i <= totalPages; i++) {
         pages.push(i);
@@ -192,7 +192,7 @@ const AllMataKuliah = () => {
         }
       }
     }
-    
+
     return pages;
   };
 
@@ -202,10 +202,10 @@ const AllMataKuliah = () => {
   const uniqueTahunAjaran = [...new Set(mataKuliahList.map(mk => mk.tahun_ajaran).filter(Boolean))].sort();
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
+    <div className="space-y-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">Data Mata Kuliah</h1>
             <p className="text-gray-600 mt-1">Kelola semua data mata kuliah</p>
@@ -240,83 +240,83 @@ const AllMataKuliah = () => {
         )}
 
         {/* Search and Filter */}
-<div className="bg-white rounded-lg shadow p-6 mb-6">
-  <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-    <div className="relative">
-      <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-      <input
-        type="text"
-        placeholder="Cari nama, kode, semester, tahun ajaran, atau dosen..."
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-        className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
-    </div>
-    
-    <div className="relative">
-      <Filter className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-      <select
-        value={filterSemester}
-        onChange={(e) => setFilterSemester(e.target.value)}
-        className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-      >
-        <option value="">Semua Semester</option>
-        {uniqueSemesters.map(semester => (
-          <option key={semester} value={semester}>
-            Semester {semester}
-          </option>
-        ))}
-      </select>
-    </div>
-    
-    <div className="relative">
-      <Filter className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-      <select
-        value={filterTahunAjaran}
-        onChange={(e) => setFilterTahunAjaran(e.target.value)}
-        className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-      >
-        <option value="">Semua Tahun Ajaran</option>
-        {uniqueTahunAjaran.map(tahun => (
-          <option key={tahun} value={tahun}>
-            {tahun}
-          </option>
-        ))}
-      </select>
-    </div>
-    
-    <div className="flex items-center space-x-2">
-      <label className="text-sm text-gray-600 whitespace-nowrap">Tampilkan:</label>
-      <select
-        value={itemsPerPage}
-        onChange={(e) => handleItemsPerPageChange(Number(e.target.value))}
-        className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-      >
-        <option value={5}>5</option>
-        <option value={10}>10</option>
-        <option value={25}>25</option>
-        <option value={50}>50</option>
-        <option value={100}>100</option>
-      </select>
-      <span className="text-sm text-gray-600 whitespace-nowrap">per halaman</span>
-    </div>
-    
-    <button
-      onClick={() => {
-        setSearchTerm('');
-        setFilterSemester('');
-        setFilterTahunAjaran('');
-      }}
-      className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors whitespace-nowrap"
-    >
-      Reset Filter
-    </button>
-  </div>
-</div>
+        <div className="bg-white rounded-lg shadow p-6 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div className="relative">
+              <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+              <input
+                type="text"
+                placeholder="Cari nama, kode, semester, tahun ajaran, atau dosen..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <div className="relative">
+              <Filter className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+              <select
+                value={filterSemester}
+                onChange={(e) => setFilterSemester(e.target.value)}
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="">Semua Semester</option>
+                {uniqueSemesters.map(semester => (
+                  <option key={semester} value={semester}>
+                    Semester {semester}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="relative">
+              <Filter className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+              <select
+                value={filterTahunAjaran}
+                onChange={(e) => setFilterTahunAjaran(e.target.value)}
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="">Semua Tahun Ajaran</option>
+                {uniqueTahunAjaran.map(tahun => (
+                  <option key={tahun} value={tahun}>
+                    {tahun}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex items-center space-x-2">
+              <label className="text-sm text-gray-600 whitespace-nowrap">Tampilkan:</label>
+              <select
+                value={itemsPerPage}
+                onChange={(e) => handleItemsPerPageChange(Number(e.target.value))}
+                className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value={5}>5</option>
+                <option value={10}>10</option>
+                <option value={25}>25</option>
+                <option value={50}>50</option>
+                <option value={100}>100</option>
+              </select>
+              <span className="text-sm text-gray-600 whitespace-nowrap">per halaman</span>
+            </div>
+
+            <button
+              onClick={() => {
+                setSearchTerm('');
+                setFilterSemester('');
+                setFilterTahunAjaran('');
+              }}
+              className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors whitespace-nowrap"
+            >
+              Reset Filter
+            </button>
+          </div>
+        </div>
 
 
         {/* Statistics */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div className="bg-white rounded-lg shadow p-4">
             <div className="flex items-center">
               <div className="p-3 bg-blue-100 rounded-lg">
@@ -328,7 +328,7 @@ const AllMataKuliah = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="bg-white rounded-lg shadow p-4">
             <div className="flex items-center">
               <div className="p-3 bg-green-100 rounded-lg">
@@ -342,7 +342,7 @@ const AllMataKuliah = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="bg-white rounded-lg shadow p-4">
             <div className="flex items-center">
               <div className="p-3 bg-purple-100 rounded-lg">
@@ -358,7 +358,7 @@ const AllMataKuliah = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="bg-white rounded-lg shadow p-4">
             <div className="flex items-center">
               <div className="p-3 bg-orange-100 rounded-lg">
@@ -377,7 +377,7 @@ const AllMataKuliah = () => {
         {/* Table */}
         <div className="bg-white rounded-lg shadow overflow-hidden">
           <div className="px-6 py-4 border-b border-gray-200">
-            <div className="flex justify-between items-center">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <h2 className="text-lg font-semibold text-gray-900">
                 Daftar Mata Kuliah ({filteredMataKuliah.length} total, menampilkan {startIndex + 1}-{Math.min(endIndex, filteredMataKuliah.length)})
               </h2>
@@ -390,7 +390,7 @@ const AllMataKuliah = () => {
               </button>
             </div>
           </div>
-          
+
           {loading ? (
             <div className="p-8 text-center">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
@@ -507,11 +507,11 @@ const AllMataKuliah = () => {
               {/* Pagination */}
               {totalPages > 1 && (
                 <div className="px-6 py-4 border-t border-gray-200">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div className="text-sm text-gray-500">
                       Menampilkan {startIndex + 1} - {Math.min(endIndex, filteredMataKuliah.length)} dari {filteredMataKuliah.length} data
                     </div>
-                    
+
                     <div className="flex items-center space-x-2">
                       {/* Previous Button */}
                       <button
@@ -522,7 +522,7 @@ const AllMataKuliah = () => {
                         <ChevronLeft className="w-4 h-4 mr-1" />
                         Previous
                       </button>
-                      
+
                       {/* Page Numbers */}
                       <div className="flex space-x-1">
                         {currentPage > 3 && totalPages > 5 && (
@@ -538,21 +538,20 @@ const AllMataKuliah = () => {
                             )}
                           </>
                         )}
-                        
+
                         {getPageNumbers().map(page => (
                           <button
                             key={page}
                             onClick={() => goToPage(page)}
-                            className={`px-3 py-2 border rounded-lg text-sm font-medium ${
-                              currentPage === page
+                            className={`px-3 py-2 border rounded-lg text-sm font-medium ${currentPage === page
                                 ? 'bg-blue-600 text-white border-blue-600'
                                 : 'border-gray-300 text-gray-500 hover:bg-gray-50'
-                            }`}
+                              }`}
                           >
                             {page}
                           </button>
                         ))}
-                        
+
                         {currentPage < totalPages - 2 && totalPages > 5 && (
                           <>
                             {currentPage < totalPages - 3 && (
@@ -567,7 +566,7 @@ const AllMataKuliah = () => {
                           </>
                         )}
                       </div>
-                      
+
                       {/* Next Button */}
                       <button
                         onClick={goToNext}
@@ -593,8 +592,8 @@ const AllMataKuliah = () => {
                 Konfirmasi Hapus
               </h3>
               <p className="text-gray-600 mb-6">
-                Apakah Anda yakin ingin menghapus mata kuliah <strong>{deleteConfirm.nama}</strong> 
-                dengan kode <strong>{deleteConfirm.kode}</strong>? 
+                Apakah Anda yakin ingin menghapus mata kuliah <strong>{deleteConfirm.nama}</strong>
+                dengan kode <strong>{deleteConfirm.kode}</strong>?
                 Tindakan ini tidak dapat dibatalkan.
               </p>
               <div className="flex justify-end space-x-3">

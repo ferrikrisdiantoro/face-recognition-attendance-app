@@ -12,11 +12,11 @@ const AllKelas = () => {
   const [filterSemester, setFilterSemester] = useState('');
   const [filterTahunAjaran, setFilterTahunAjaran] = useState('');
   const [deleteConfirm, setDeleteConfirm] = useState(null);
-  
+
   // Pagination states
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
-  
+
   const { logout } = useAuthStore();
   const navigate = useNavigate();
 
@@ -26,16 +26,16 @@ const AllKelas = () => {
       setError('');
 
       const response = await api.get('/classes/all');
-      
+
       if (response.data && response.data.classes) {
         setKelasList(response.data.classes);
       } else {
         setKelasList([]);
       }
-      
+
     } catch (err) {
       console.error('Error fetching kelas:', err);
-      
+
       if (err.response?.status === 401) {
         setError('Sesi expired. Silakan login kembali.');
         logout();
@@ -51,37 +51,37 @@ const AllKelas = () => {
   const handleDelete = async (id) => {
     try {
       setError('');
-      
+
       await api.delete(`/classes/${id}`);
-      
+
       // Remove from local state
       setKelasList(prev => prev.filter(k => k.id !== id));
       setDeleteConfirm(null);
-      
+
       // Adjust current page if necessary
       const filteredData = kelasList.filter(kelas => {
-        const matchSearch = !searchTerm || 
+        const matchSearch = !searchTerm ||
           (kelas.nama_kelas && kelas.nama_kelas.toLowerCase().includes(searchTerm.toLowerCase())) ||
           (kelas.semester && kelas.semester.toString().includes(searchTerm)) ||
           (kelas.tahun_ajaran && kelas.tahun_ajaran.toLowerCase().includes(searchTerm.toLowerCase()));
-        
-        const matchSemester = !filterSemester || 
+
+        const matchSemester = !filterSemester ||
           kelas.semester?.toString() === filterSemester;
-        
-        const matchTahunAjaran = !filterTahunAjaran || 
+
+        const matchTahunAjaran = !filterTahunAjaran ||
           kelas.tahun_ajaran === filterTahunAjaran;
-        
+
         return matchSearch && matchSemester && matchTahunAjaran && kelas.id !== id;
       });
-      
+
       const newTotalPages = Math.ceil(filteredData.length / itemsPerPage);
       if (currentPage > newTotalPages && newTotalPages > 0) {
         setCurrentPage(newTotalPages);
       }
-      
+
     } catch (err) {
       console.error('Error deleting kelas:', err);
-      
+
       if (err.response?.status === 401) {
         setError('Sesi expired. Silakan login kembali.');
         logout();
@@ -106,17 +106,17 @@ const AllKelas = () => {
 
   // Filter kelas berdasarkan pencarian dan filter
   const filteredKelas = kelasList.filter(kelas => {
-    const matchSearch = !searchTerm || 
+    const matchSearch = !searchTerm ||
       (kelas.nama_kelas && kelas.nama_kelas.toLowerCase().includes(searchTerm.toLowerCase())) ||
       (kelas.semester && kelas.semester.toString().includes(searchTerm)) ||
       (kelas.tahun_ajaran && kelas.tahun_ajaran.toLowerCase().includes(searchTerm.toLowerCase()));
-    
-    const matchSemester = !filterSemester || 
+
+    const matchSemester = !filterSemester ||
       kelas.semester?.toString() === filterSemester;
-    
-    const matchTahunAjaran = !filterTahunAjaran || 
+
+    const matchTahunAjaran = !filterTahunAjaran ||
       kelas.tahun_ajaran === filterTahunAjaran;
-    
+
     return matchSearch && matchSemester && matchTahunAjaran;
   });
 
@@ -157,7 +157,7 @@ const AllKelas = () => {
   const getPageNumbers = () => {
     const pages = [];
     const maxVisiblePages = 5;
-    
+
     if (totalPages <= maxVisiblePages) {
       for (let i = 1; i <= totalPages; i++) {
         pages.push(i);
@@ -177,7 +177,7 @@ const AllKelas = () => {
         }
       }
     }
-    
+
     return pages;
   };
 
@@ -189,10 +189,10 @@ const AllKelas = () => {
   const totalMahasiswa = kelasList.reduce((sum, kelas) => sum + (kelas.total_mahasiswa || 0), 0);
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
+    <div className="space-y-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">Data Kelas</h1>
             <p className="text-gray-600 mt-1">Kelola semua data kelas</p>
@@ -228,7 +228,7 @@ const AllKelas = () => {
 
         {/* Search and Filter */}
         <div className="bg-white rounded-lg shadow p-6 mb-6">
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <div className="relative">
               <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
               <input
@@ -239,7 +239,7 @@ const AllKelas = () => {
                 className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
-            
+
             <div className="relative">
               <Filter className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
               <select
@@ -255,7 +255,7 @@ const AllKelas = () => {
                 ))}
               </select>
             </div>
-            
+
             <div className="relative">
               <Filter className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
               <select
@@ -271,7 +271,7 @@ const AllKelas = () => {
                 ))}
               </select>
             </div>
-            
+
             <div className="flex items-center space-x-2">
               <label className="text-sm text-gray-600 whitespace-nowrap">Tampilkan:</label>
               <select
@@ -287,7 +287,7 @@ const AllKelas = () => {
               </select>
               <span className="text-sm text-gray-600 whitespace-nowrap">per halaman</span>
             </div>
-            
+
             <button
               onClick={() => {
                 setSearchTerm('');
@@ -302,7 +302,7 @@ const AllKelas = () => {
         </div>
 
         {/* Statistics */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div className="bg-white rounded-lg shadow p-4">
             <div className="flex items-center">
               <div className="p-3 bg-blue-100 rounded-lg">
@@ -316,7 +316,7 @@ const AllKelas = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="bg-white rounded-lg shadow p-4">
             <div className="flex items-center">
               <div className="p-3 bg-green-100 rounded-lg">
@@ -328,7 +328,7 @@ const AllKelas = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="bg-white rounded-lg shadow p-4">
             <div className="flex items-center">
               <div className="p-3 bg-purple-100 rounded-lg">
@@ -344,7 +344,7 @@ const AllKelas = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="bg-white rounded-lg shadow p-4">
             <div className="flex items-center">
               <div className="p-3 bg-orange-100 rounded-lg">
@@ -363,7 +363,7 @@ const AllKelas = () => {
         {/* Table */}
         <div className="bg-white rounded-lg shadow overflow-hidden">
           <div className="px-6 py-4 border-b border-gray-200">
-            <div className="flex justify-between items-center">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <h2 className="text-lg font-semibold text-gray-900">
                 Daftar Kelas ({filteredKelas.length} total, menampilkan {startIndex + 1}-{Math.min(endIndex, filteredKelas.length)})
               </h2>
@@ -376,7 +376,7 @@ const AllKelas = () => {
               </button>
             </div>
           </div>
-          
+
           {loading ? (
             <div className="p-8 text-center">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
@@ -480,15 +480,15 @@ const AllKelas = () => {
                   </tbody>
                 </table>
               </div>
-              
+
               {/* Pagination */}
               {totalPages > 1 && (
                 <div className="px-6 py-4 border-t border-gray-200">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div className="text-sm text-gray-500">
                       Menampilkan {startIndex + 1} - {Math.min(endIndex, filteredKelas.length)} dari {filteredKelas.length} data
                     </div>
-                    
+
                     <div className="flex items-center space-x-2">
                       {/* Previous Button */}
                       <button
@@ -499,7 +499,7 @@ const AllKelas = () => {
                         <ChevronLeft className="w-4 h-4 mr-1" />
                         Previous
                       </button>
-                      
+
                       {/* Page Numbers */}
                       <div className="flex space-x-1">
                         {currentPage > 3 && totalPages > 5 && (
@@ -515,21 +515,20 @@ const AllKelas = () => {
                             )}
                           </>
                         )}
-                        
+
                         {getPageNumbers().map(page => (
                           <button
                             key={page}
                             onClick={() => goToPage(page)}
-                            className={`px-3 py-2 border rounded-lg text-sm font-medium ${
-                              currentPage === page
+                            className={`px-3 py-2 border rounded-lg text-sm font-medium ${currentPage === page
                                 ? 'bg-blue-600 text-white border-blue-600'
                                 : 'border-gray-300 text-gray-500 hover:bg-gray-50'
-                            }`}
+                              }`}
                           >
                             {page}
                           </button>
                         ))}
-                        
+
                         {currentPage < totalPages - 2 && totalPages > 5 && (
                           <>
                             {currentPage < totalPages - 3 && (
@@ -544,7 +543,7 @@ const AllKelas = () => {
                           </>
                         )}
                       </div>
-                      
+
                       {/* Next Button */}
                       <button
                         onClick={goToNext}
@@ -570,7 +569,7 @@ const AllKelas = () => {
                 Konfirmasi Hapus
               </h3>
               <p className="text-gray-600 mb-6">
-                Apakah Anda yakin ingin menghapus kelas <strong>{deleteConfirm.nama_kelas}</strong>? 
+                Apakah Anda yakin ingin menghapus kelas <strong>{deleteConfirm.nama_kelas}</strong>?
                 Tindakan ini tidak dapat dibatalkan dan akan menghapus semua mahasiswa yang terkait dengan kelas ini.
               </p>
               <div className="flex justify-end space-x-3">
